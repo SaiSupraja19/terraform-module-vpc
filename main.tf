@@ -7,3 +7,12 @@ resource "aws_vpc" "main" {
     Name = "${var.project}-${var.environment}"
   }
 }
+
+
+#internet gateway
+
+resource "aws_internet_gateway" "main" {
+  vpc_id = aws_vpc.main.id 
+
+  tags = local.igw_final_tags
+}
